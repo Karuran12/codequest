@@ -16,6 +16,8 @@
  */
 function add(a, b) {
   // TODO: Retourner la somme de a et b
+  return a + b;
+  // Cette commande sert à retourner la somme de a et b
 }
 
 /**
@@ -26,6 +28,8 @@ function add(a, b) {
 function isEven(n) {
   // TODO: Retourner true si n est pair, false sinon
   // Indice: utilisez l'opérateur modulo (%)
+  return n % 2 === 0;
+  //Cette commande sert à vérifier si n est pair ou impair
 }
 
 /**
@@ -36,6 +40,8 @@ function isEven(n) {
 function sum(arr) {
   // TODO: Retourner la somme de tous les éléments du tableau
   // Indice: vous pouvez utiliser une boucle ou une méthode tableau
+  return arr.reduce((acc, val) => acc + val, 0);
+  //Cette commande sert à retourner la somme de tous les éléments du tableau
 }
 
 /**
@@ -53,6 +59,8 @@ function sum(arr) {
  */
 function negate(n) {
   // TODO: Retourner -n
+  return -n;
+  //Cette commande sert à retourner l'opposé arithmétique de n
 }
 
 /**
@@ -60,6 +68,8 @@ function negate(n) {
  */
 function maxOfTwo(a, b) {
   // TODO: Retourner a si a >= b sinon b
+  return a >= b ? a : b;
+  //Cette commande sert à retourner le maximum de deux nombres a et b
 }
 
 // Faciles (5)
@@ -68,6 +78,8 @@ function maxOfTwo(a, b) {
  */
 function clamp(n, min, max) {
   // TODO: Retourner min si n < min, max si n > max, sinon n
+  return n < min ? min : n > max ? max : n;
+  //Cette commande sert à contraindre n dans l'intervalle [min, max]
 }
 
 /**
@@ -75,6 +87,8 @@ function clamp(n, min, max) {
  */
 function average(arr) {
   // TODO: Utiliser sum(arr) / arr.length (gérer arr vide → NaN ou 0)
+  return arr.length === 0 ? 0 : sum(arr) / arr.length;
+  //Cette commande sert à calculer la moyenne arithmétique d'un tableau de nombres
 }
 
 /**
@@ -82,6 +96,8 @@ function average(arr) {
  */
 function countOccurrences(arr, value) {
   // TODO: Itérer et compter strictement === value
+  return arr.reduce((count, val) => (val === value ? count + 1 : count), 0);
+  //Cette commande sert à compter le nombre d'occurrences de value dans arr
 }
 
 /**
@@ -89,6 +105,10 @@ function countOccurrences(arr, value) {
  */
 function isPalindrome(str) {
   // TODO: Normaliser (lowercase, retirer espaces) puis comparer avec renversé
+  const normalized = str.toLowerCase().replace(/\s+/g, '');
+  const reversed = normalized.split('').reverse().join('');
+  return normalized === reversed;
+  //Cette commande sert à vérifier si une chaîne est un palindrome
 }
 
 /**
@@ -96,6 +116,9 @@ function isPalindrome(str) {
  */
 function sumUnique(arr) {
   // TODO: Éliminer doublons puis sommer
+  const uniqueValues = Array.from(new Set(arr));
+  return sum(uniqueValues);
+  //Cette commande sert à calculer la somme des valeurs uniques d'un tableau de nombres
 }
 
 // Moyens (5)
@@ -104,6 +127,8 @@ function sumUnique(arr) {
  */
 function unique(arr) {
   // TODO: Retourner un nouveau tableau sans doublons
+  return Array.from(new Set(arr));
+  //Cette commande sert à supprimer les doublons en conservant l'ordre initial
 }
 
 /**
@@ -111,6 +136,14 @@ function unique(arr) {
  */
 function pick(object, keys) {
   // TODO: Construire un nouvel objet { k: object[k] } pour chaque k présent
+  const result = {};
+  keys.forEach(key => {
+    if (key in object) {
+      result[key] = object[key];
+    }
+  });
+  return result;
+  //Cette commande sert à retourner un nouvel objet avec uniquement les clés listées
 }
 
 /**
@@ -118,6 +151,14 @@ function pick(object, keys) {
  */
 function omit(object, keys) {
   // TODO: Construire un nouvel objet en excluant keys
+  const result = {};
+  Object.keys(object).forEach(key => {
+    if (!keys.includes(key)) {
+      result[key] = object[key];
+    }
+  });
+  return result;
+  //Cette commande sert à retourner un nouvel objet sans les clés listées
 }
 
 /**
@@ -125,6 +166,10 @@ function omit(object, keys) {
  */
 function compose2(f, g) {
   // TODO: Retourner une fonction (x) => f(g(x))
+  return function(x) {
+    return f(g(x));
+  };
+  //Cette commande sert à composer deux fonctions f et g
 }
 
 /**
@@ -132,6 +177,12 @@ function compose2(f, g) {
  */
 function toKebabCase(str) {
   // TODO: Remplacer espaces/underscores par '-', baisser la casse, compacter multiples '-'
+  return str
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_]+/g, '-')
+    .replace(/-+/g, '-');
+  //Cette commande sert à normaliser une chaîne en kebab-case
 }
 
 // Complexes (5)
@@ -140,6 +191,12 @@ function toKebabCase(str) {
  */
 function quickSort(arr) {
   // TODO: Implémenter quicksort sans muter arr
+  if (arr.length <= 1) return arr;
+    const pivot = arr[0];
+    const less = arr.slice(1).filter(x => x <= pivot);
+    const greater = arr.slice(1).filter(x => x > pivot);
+    return [...quickSort(less), pivot, ...quickSort(greater)];
+  //Cette commande sert à implémenter le tri rapide (quicksort) sans muter arr
 }
 
 /**
@@ -147,6 +204,15 @@ function quickSort(arr) {
  */
 function memoizeUnary(fn) {
   // TODO: Retourner une fonction avec cache interne basé sur l'argument
+  const cache = {};
+  return function(arg) {
+    const key = JSON.stringify(arg);
+    if (!(key in cache)) {
+      cache[key] = fn(arg);
+    }
+    return cache[key];
+  };
+  //Cette commande sert à mémoïser une fonction unaire
 }
 
 /**
@@ -154,6 +220,16 @@ function memoizeUnary(fn) {
  */
 function deepEqual(a, b) {
   // TODO: Comparer récursivement types, longueurs, clés et valeurs
+  if (a === b) return true;
+    if (typeof a !== 'object' || typeof b !== 'object' || a == null || b == null) return false;
+      const keysA = Object.keys(a);
+      const keysB = Object.keys(b);
+      if (keysA.length !== keysB.length) return false;
+        for (let key of keysA) {
+          if (!keysB.includes(key) || !deepEqual(a[key], b[key])) return false;
+        }
+        return true;
+  //Cette commande sert à tester l'égalité profonde entre a et b
 }
 
 /**
@@ -161,6 +237,10 @@ function deepEqual(a, b) {
  */
 function pipe(...fns) {
   // TODO: Retourner une fonction qui applique successivement toutes les fns
+  return function(x) {
+    return fns.reduce((acc, fn) => fn(acc), x);
+  };
+  //Cette commande sert à créer un pipe de fonctions
 }
 
 /**
@@ -168,6 +248,12 @@ function pipe(...fns) {
  */
 function chunk(arr, size) {
   // TODO: Retourner un nouveau tableau de sous-tableaux (dernière tranche courte possible)
+  const result = [];
+    for (let i = 0; i < arr.length; i += size) {
+      result.push(arr.slice(i, i + size));
+    }
+    return result;
+  //Cette commande sert à découper un tableau en morceaux de taille size
 }
 
 // Export pour les tests

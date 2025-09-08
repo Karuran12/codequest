@@ -1,6 +1,6 @@
 {
   "currentAct": 1,
-  "currentScene": "N00-warmup-tutorial",
+  "currentScene": "N01-pure-functions",
   "completedScenes": [
     "N00-intro",
     "N01-functions"
@@ -68,5 +68,5 @@
   "hintsUsed": {},
   "totalScore": 0,
   "studentId": "student",
-  "lastUpdated": "2025-09-08T13:30:08.345Z"
+  "lastUpdated": "2025-09-08T13:39:04.612Z"
 }

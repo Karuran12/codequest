@@ -73,6 +73,7 @@ function kebab(str) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-') // Remplace les caractères non alphanumériques par des tirets
     .replace(/^-+|-+$/g, ''); // Supprime les tirets au début et à la fin
+    // Utiliser des expressions régulières pour remplacer les séparateurs et nettoyer les bords
 }
 
 function snake(str) {
@@ -82,6 +83,7 @@ function snake(str) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '_') // Remplace les caractères non alphanumériques par des underscores
     .replace(/^_+|_+$/g, ''); // Supprime les underscores au début et à la fin
+    // Utiliser des expressions régulières pour remplacer les séparateurs et nettoyer les bords
 }
 
 function capitalizeWords(str) {
@@ -89,6 +91,7 @@ function capitalizeWords(str) {
   return str
     .toLowerCase()
     .replace(/\b\w/g, char => char.toUpperCase());
+    // Utiliser une expression régulière pour trouver le début de chaque mot et le mettre en majuscule
 }
 
 // Moyens
@@ -115,6 +118,7 @@ function wrapAt(s, width) {
   }
   if (currentLine) lines.push(currentLine);
   return lines.join('\n');
+  // Construire les lignes en ajoutant des mots jusqu'à atteindre la largeur maximale, puis passer à la ligne suivante
 }
 
 function parseQuery(query) {
@@ -126,6 +130,7 @@ function parseQuery(query) {
     result[key] = value;
   }
   return result;
+  // Utiliser URLSearchParams pour analyser la chaîne de requête et construire l'objet résultat
 }
 
 function serializeQuery(obj) {
@@ -136,23 +141,27 @@ function serializeQuery(obj) {
   }
   const queryString = params.toString();
   return queryString ? '?' + queryString : '';
+  // Utiliser URLSearchParams pour construire la chaîne de requête à partir de l'objet
 }
 
 function stripAnsi(s) {
   // TODO: Retirer séquences ANSI
   return s.replace(/\x1B\[[0-9;]*[mK]/g, '');
+  // Utiliser une expression régulière pour trouver et supprimer les séquences ANSI
 }
 
 function isAnagram(a, b) {
   // TODO: Tester anagrammes (ignorer espaces/casse)
   const normalize = str => str.toLowerCase().replace(/\s+/g, '').split('').sort().join('');
   return normalize(a) === normalize(b);
+  // Normaliser les chaînes en les mettant en minuscules, en supprimant les espaces, en triant les caractères et en les joignant, puis comparer les résultats
 }
 
 // Complexes
 function wrapMarkdownCodeBlocks(md) {
   // TODO: Détecter ```blocs``` et les entourer de balises <pre><code>
   return md.replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>');
+  // Utiliser une expression régulière pour trouver les blocs de code délimités par ``` et les entourer de balises <pre><code>
 }
 
 function highlightKeyword(s, kw) {
@@ -160,6 +169,7 @@ function highlightKeyword(s, kw) {
   const escapedKw = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); // Échapper les caractères spéciaux
   const regex = new RegExp(`(${escapedKw})`, 'gi');
   return s.replace(regex, '**$1**');
+  // Utiliser une expression régulière pour trouver toutes les occurrences de kw (insensible à la casse) et les entourer de ** pour le markdown
 }
 
 function justifyText(s, width) {
@@ -182,6 +192,7 @@ function justifyText(s, width) {
     return justifiedLine;
   });
   return justifiedLines.join('\n');
+  // Diviser le texte en lignes, puis chaque ligne en mots, calculer les espaces nécessaires et redistribuer les espaces entre les mots pour atteindre la largeur souhaitée
 }
 
 function diffStrings(a, b) {
