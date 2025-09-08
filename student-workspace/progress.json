@@ -1,6 +1,6 @@
 {
   "currentAct": 1,
-  "currentScene": "N02-destructuring",
+  "currentScene": "N03-map-filter",
   "completedScenes": [
     "N00-intro",
     "N01-functions"
@@ -32,10 +32,10 @@
   "scenes": {
     "N00-warmup": {
       "startTime": "2025-09-07T23:32:21.572Z",
-      "attempts": 16,
+      "attempts": 17,
       "status": "base",
-      "timeSpent": 806,
-      "lastValidation": "2025-09-08T12:58:13.512Z"
+      "timeSpent": 870,
+      "lastValidation": "2025-09-08T14:02:06.795Z"
     },
     "N06-boss-integration": {
       "startTime": "2025-09-08T04:51:46.711Z",
@@ -63,10 +63,17 @@
       "attempts": 0,
       "status": "started",
       "timeSpent": 0
+    },
+    "N03-map-filter": {
+      "startTime": "2025-09-08T14:04:22.384Z",
+      "attempts": 1,
+      "status": "base",
+      "timeSpent": 4,
+      "lastValidation": "2025-09-08T14:08:27.690Z"
     }
   },
   "hintsUsed": {},
   "totalScore": 0,
   "studentId": "student",
-  "lastUpdated": "2025-09-08T13:50:43.908Z"
+  "lastUpdated": "2025-09-08T14:08:27.690Z"
 }
