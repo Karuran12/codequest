@@ -1,6 +1,6 @@
 {
   "currentAct": 1,
-  "currentScene": "N03-map-filter",
+  "currentScene": "N04-reduce-immutability",
   "completedScenes": [
     "N00-intro",
     "N01-functions"
@@ -70,10 +70,16 @@
       "status": "base",
       "timeSpent": 4,
       "lastValidation": "2025-09-08T14:08:27.690Z"
+    },
+    "N04-reduce-immutability": {
+      "startTime": "2025-09-08T14:10:36.362Z",
+      "attempts": 0,
+      "status": "started",
+      "timeSpent": 0
     }
   },
   "hintsUsed": {},
   "totalScore": 0,
   "studentId": "student",
-  "lastUpdated": "2025-09-08T14:08:27.690Z"
+  "lastUpdated": "2025-09-08T14:14:45.767Z"
 }
